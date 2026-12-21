@@ -57,7 +57,14 @@
 .type-product .mini-product-cart:hover {background:var(--alko-green-dark);border-color:var(--alko-green-dark);}
 .type-product .mini-product-cart:disabled {opacity:.55;cursor:not-allowed;}
 .type-product .p-to-cart-block .add-to-cart {width:100%;max-width:100%;margin:0;}
-.type-product .p-to-cart-block .add-to-cart .quantity {width:100%;max-width:100%;min-height:44px;border-radius:12px;}
+/* Keep both controls and their hover layers inside the quantity border. */
+.type-product .p-to-cart-block .add-to-cart .quantity {width:100%;max-width:100%;min-height:44px;--alko-quantity-radius:12px;border-radius:var(--alko-quantity-radius);}
+.type-product .p-to-cart-block .quantity .decrease {border-radius:calc(var(--alko-quantity-radius,12px) - 1px) 0 0 calc(var(--alko-quantity-radius,12px) - 1px);}
+.type-product .p-to-cart-block .quantity .increase {border-radius:0 calc(var(--alko-quantity-radius,12px) - 1px) calc(var(--alko-quantity-radius,12px) - 1px) 0;}
+.type-product .p-to-cart-block .quantity .decrease::before,
+.type-product .p-to-cart-block .quantity .increase::before,
+.type-product .p-to-cart-block .quantity .decrease:hover::before,
+.type-product .p-to-cart-block .quantity .increase:hover::before {border-radius:inherit;}
 .type-product .p-data-wrapper .social-buttons-wrapper {margin:14px 0;}
 .type-product .link-icons .link-icon.print {display:none;}
 .type-product .link-icons a {font-size:13px;color:var(--alko-muted);}
