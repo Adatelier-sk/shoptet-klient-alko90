@@ -42,7 +42,6 @@ a.top-nav-button.top-nav-button-register {display:none;}
 .wide .p-image:not(:where(.type-product .p-image-wrapper .p-image)){border-radius:30px;}
 .products-block>div .p,.tips-section .products-block .p{justify-content:space-between;margin-bottom: 0;display: flex !important;flex-direction: column;width: 100% !important;height: 100%;padding: 18px !important;text-align: left;background: #fff;border: 1px solid #ece6df !important;border-radius: 16px;transition: box-shadow .25s;}
 .products-block>div .p .availability, .availability-amount{font-weight:600;}
-.cart-table .p-quantity .quantity {border:solid 1px #2E7255;border-radius:30px;}
 .desktop .banners-row {margin-top:40px;}
 .next-to-carousel-banners {display:flex;flex-direction:column;gap:25px;padding-left:25px;}
 @media (min-width: 992px) {

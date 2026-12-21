@@ -1,0 +1,277 @@
+/* Alko90 — native Shoptet cart and checkout. Presentation only. */
+.ordering-process {
+  --checkout-ink: var(--alko-brand-ink, #2d241b);
+  --checkout-muted: #66605a;
+  --checkout-cream: #f8f4ee;
+  --checkout-line: #e8e1d8;
+  --checkout-green: #287457;
+  --checkout-green-hover: #205b45;
+  --checkout-radius: 16px;
+  --checkout-field-radius: 10px;
+}
+
+/* Three native steps — no changes to navigation or availability. */
+.ordering-process .cart-header {
+  margin-bottom: 30px;
+}
+.ordering-process .cart-header .step > :is(a,strong) {
+  color: var(--checkout-muted);
+  font-weight: 650;
+}
+.ordering-process .cart-header .step.active > strong {
+  color: var(--checkout-ink);
+  font-weight: 800;
+}
+.ordering-process .cart-header .step.completed > a {
+  color: var(--checkout-green);
+}
+.ordering-process .cart-header .step.completed > a:hover {
+  color: var(--checkout-green-hover);
+}
+.ordering-process .cart-header .step.active > strong::before,
+.ordering-process .cart-header .step.active > strong::after {
+  border-color: var(--checkout-green);
+}
+.ordering-process .cart-inner :is(h2,h3,.h4) {
+  color: var(--checkout-ink);
+  font-weight: 750;
+  letter-spacing: -.015em;
+}
+.ordering-process .cart-inner h2:not(.h4) {
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+/* Cart product table: keep native table/grid layout and controls. */
+.ordering-process.in-kosik .cart-table {
+  border: 1px solid var(--checkout-line);
+  border-radius: var(--checkout-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+}
+.ordering-process.in-kosik .cart-table tr > td {
+  border-top: 0;
+  border-bottom: 1px solid var(--checkout-line);
+}
+.ordering-process.in-kosik .cart-table tr:last-child > td {
+  border-bottom: 0;
+}
+.ordering-process.in-kosik .cart-table .cart-table-header > td {
+  background: var(--checkout-cream);
+  color: var(--checkout-muted);
+  font-weight: 650;
+}
+.ordering-process.in-kosik .cart-table .cart-table-header > td:first-child {
+  border-top-left-radius: var(--checkout-radius);
+}
+.ordering-process.in-kosik .cart-table .cart-table-header > td:last-child {
+  border-top-right-radius: var(--checkout-radius);
+}
+.ordering-process.in-kosik .cart-table :is(.main-link,.p-price,.p-total,.price-final) {
+  color: var(--checkout-ink);
+}
+.ordering-process.in-kosik .cart-table .main-link {
+  font-weight: 700;
+}
+.ordering-process.in-kosik .cart-table .cart-p-image img {
+  border-radius: 8px;
+}
+.ordering-process.in-kosik .cart-table .quantity {
+  --quantity-edge-radius: 10px;
+  border-radius: 11px;
+}
+.ordering-process.in-kosik .cart-table .remove-item:hover {
+  color: #b83239;
+}
+
+/* Cream panels replace frames, without touching visibility/state. */
+.ordering-process .cart-inner .summary .box,
+.ordering-process .cart-inner .summary .price-wrapper,
+.ordering-process .cart-inner .co-delivery-method,
+.ordering-process .cart-inner .co-payment-method,
+.ordering-process .cart-inner .co-contact-information,
+.ordering-process .cart-inner .co-billing-address > fieldset,
+.ordering-process .cart-inner .co-box-additional,
+.ordering-process .order-summary-inner,
+.ordering-process .checkout-box .contact-box {
+  background: var(--checkout-cream);
+  border: 0;
+  border-radius: var(--checkout-radius);
+  padding: clamp(16px, 2vw, 26px);
+}
+.ordering-process .cart-inner .co-box {
+  margin-bottom: 20px;
+}
+.ordering-process .cart-inner .co-billing-address > fieldset {
+  margin-bottom: 0;
+}
+.ordering-process .checkout-box .box {
+  border: 0;
+  border-radius: var(--checkout-radius);
+}
+.ordering-process .order-summary-inner .h4 {
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+.ordering-process .order-summary-item {
+  border-color: var(--checkout-line);
+}
+.ordering-process .order-summary-item .cart-item-name a {
+  color: var(--checkout-ink);
+  font-weight: 600;
+}
+.ordering-process .order-summary-item .cart-item-amount {
+  color: var(--checkout-muted);
+}
+.ordering-process .order-recapitulation {
+  border-color: var(--checkout-line);
+}
+.ordering-process .cart-inner .price-wrapper .price-primary {
+  color: var(--checkout-ink);
+}
+.ordering-process .cart-inner .price-wrapper strong.price-primary {
+  font-size: clamp(23px, 2vw, 30px);
+  font-weight: 800;
+}
+.ordering-process .cart-inner .price-wrapper .price-secondary {
+  color: var(--checkout-muted);
+}
+.ordering-process .cart-inner .extra.delivery {
+  border-radius: 10px;
+}
+
+/* Delivery and payment cards — native radios, logos, pickup widget and prices. */
+.ordering-process .shipping-billing-table > .radio-wrapper {
+  background: #fff;
+  border: 1px solid var(--checkout-line);
+  border-radius: 12px;
+  margin: 8px 0;
+}
+.ordering-process .shipping-billing-table .radio-wrapper > label {
+  border-radius: 11px;
+}
+.ordering-process .shipping-billing-table > .radio-wrapper:has(input:checked) {
+  border-color: var(--checkout-green);
+  background: #edf5f0;
+}
+.ordering-process .shipping-billing-table .shipping-billing-name {
+  color: var(--checkout-ink);
+  font-weight: 650;
+}
+.ordering-process .shipping-billing-table .payment-shipping-price.for-free,
+.ordering-process .radio-wrapper .rw-price-fallback {
+  font-size: 14px;
+  color: var(--checkout-green);
+}
+
+/* Existing custom pickup accordion; keep its price handling and interaction. */
+.ordering-process .radio-wrapper > summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 14px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 11px;
+}
+.ordering-process .radio-wrapper > summary::-webkit-details-marker {display: none;}
+.ordering-process .radio-wrapper .rw-arrow-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.ordering-process .radio-wrapper .rw-arrow {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--checkout-muted);
+  border-bottom: 2px solid var(--checkout-muted);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform .2s;
+}
+.ordering-process .radio-wrapper[open] .rw-arrow {transform: translateY(3px) rotate(-135deg);}
+.ordering-process .radio-wrapper .rw-price {margin-left: auto;}
+.ordering-process details.radio-wrapper > :not(summary) [data-testid="billingMethodPrice"] {visibility: hidden;}
+
+/* Checkout inputs — retain native smart-label padding, validation, and phone selector. */
+.ordering-process .cart-inner .form-control {
+  border-radius: var(--checkout-field-radius);
+}
+.ordering-process .cart-inner .form-control:focus-visible,
+.ordering-process .cart-inner :is(button,a,summary):focus-visible {
+  outline: 2px solid var(--checkout-green);
+  outline-offset: 3px;
+}
+.ordering-process .cart-inner .phone-combined-input {
+  border-radius: var(--checkout-field-radius);
+}
+.ordering-process .cart-inner .phone-combined-input .form-control {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.ordering-process .cart-inner .consents {
+  color: var(--checkout-muted);
+  line-height: 1.6;
+}
+.ordering-process .cart-inner .form-legend {
+  color: var(--checkout-muted);
+}
+
+/* Consistent buttons without changing native loading/disabled states. */
+.ordering-process .cart-inner .next-step {
+  gap: 10px;
+}
+.ordering-process .cart-inner .next-step .btn {
+  border-radius: 999px;
+  min-height: 48px;
+  font-weight: 750;
+  white-space: normal;
+}
+.ordering-process .cart-inner .next-step :is(.next-step-forward,.next-step-finish):not(:disabled,.disabled,[aria-disabled="true"]) {
+  background: var(--checkout-green);
+  border-color: var(--checkout-green);
+  color: #fff;
+}
+.ordering-process .cart-inner .next-step :is(.next-step-forward,.next-step-finish):not(:disabled,.disabled,[aria-disabled="true"]):hover {
+  background: var(--checkout-green-hover);
+  border-color: var(--checkout-green-hover);
+}
+.ordering-process .cart-inner .next-step .next-step-back {
+  background: #fff;
+  color: var(--checkout-ink);
+  border: 1px solid var(--checkout-line);
+}
+.ordering-process .cart-inner .next-step .next-step-back:hover {
+  background: var(--checkout-cream);
+  border-color: var(--checkout-line);
+}
+.ordering-process .checkout-box .toggle-contacts {
+  border-radius: 999px;
+  color: var(--checkout-ink);
+}
+
+/* Confirmation page — scoped to native completion classes only. */
+body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .box-bg-default {
+  background: #f8f4ee;
+  border: 0;
+  border-radius: 16px;
+}
+body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content :is(h1,h2) {
+  color: var(--alko-brand-ink,#2d241b);
+}
+body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .ordering-process .cart-header {margin-bottom: 20px;}
+  .ordering-process .cart-header .step > :is(a,strong) {font-size: 12px;}
+  .ordering-process .cart-inner .co-box {margin-bottom: 14px;}
+  .ordering-process .cart-inner .next-step {gap: 8px;}
+  .ordering-process .cart-inner .next-step .btn {min-height: 44px;}
+  .ordering-process .shipping-billing-table > .radio-wrapper {margin: 6px 0;}
+  .ordering-process .radio-wrapper > summary {gap: 9px;padding-inline: 10px;}
+  .ordering-process.in-kosik .cart-table {border: 0;}
+}
