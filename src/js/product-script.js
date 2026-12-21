@@ -216,6 +216,9 @@
       const save = wrapper.querySelector('.price-save');
       const final = wrapper.querySelector('.price-final');
       if (save && final && final.nextElementSibling !== save) final.after(save);
+      // Match the Piquero price layout: old price on its own row below the current price.
+      const standard = wrapper.querySelector('.price-standard');
+      if (standard) wrapper.after(standard);
     }
     const params = productParameters(detail);
     showFacts(detail,params);
