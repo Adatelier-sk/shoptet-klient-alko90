@@ -13,3 +13,6 @@ BODY: odstráňte len pôvodné migrované tagy, ostatné nesúvisiace integrác
 
 ## Testovanie
 Build kontroluje syntax výsledného JS. Pred zmenou živého e-shopu otestujte mobil a desktop, navigáciu, kategórie, homepage, varianty, produktové karty, košík/počty a dopravu. Pôvodný osobný odber používa pevné skladové počty, nie živý sklad; bolo zachované. Pôvodný obrázok podpisu Adatelier v čase migrácie vracal 404, preto podpis používa textový odkaz.
+
+## Produktový detail
+Zdroj: src/css/product-style.css a src/js/product-script.js. Nové bloky sa zobrazia iba pri dostupných údajoch z natívnej tabuľky parametrov: Objem (alebo Objem fľaše), Alkohol (Obsah alkoholu), Pôvod (Krajina pôvodu) a Chuť a vôňa (aj samostatné Chuť, Vôňa, Aróma, Chuťový profil). Hodnoty sa neodhadujú z popisov. Podobné a súvisiace produkty využívajú natívne prepojenia Shoptetu; skutočné varianty ostávajú v natívnom formulári s existujúcim vizuálom. Sety a ďalšie funkcie sa nepridávajú. Sticky karta na desktope používa pôvodné nákupné tlačidlo a aktualizuje cenu z originálneho formulára; na mobile je skrytá.
