@@ -17,3 +17,5 @@
 .radio-wrapper .rw-price-fallback{color:#3d8b1f;}
 details.radio-wrapper>:not(summary) [data-testid="billingMethodPrice"]{visibility:hidden;}
 .breadcrumbs.navigation-home-icon-wrapper span:nth-last-of-type(1)>span{font-weight:700}
+/* Filled rating stars retain the Alko90 brand color; empty stars stay native. */
+.star.star-on,.star.star-on::before,.star.star-half,.star.star-half::before{color:#2D241B!important;}

@@ -148,7 +148,12 @@
     const img = node('img','mini-product-image');
     img.loading = 'lazy';
     img.alt = text(nameEl);
-    img.hidden = true;
+    // Pin the first gallery image, independently of the currently selected thumbnail.
+    const firstThumbnail = detail.querySelector('.p-thumbnails a.p-thumbnail[href]');
+    const nativeImg = gallery && gallery.querySelector('img');
+    const primarySrc = (firstThumbnail && firstThumbnail.href) || (nativeImg && (nativeImg.currentSrc || nativeImg.src));
+    if (primarySrc) img.src = primarySrc;
+    img.hidden = !primarySrc;
     const name = node('strong','mini-product-name',text(nameEl));
     const availability = node('div','mini-product-availability');
     const price = node('div','mini-product-price');
@@ -162,10 +167,6 @@
       const nativePrice = form.querySelector('.p-to-cart-block .p-final-price-wrapper');
       const nativeAvailability = form.querySelector('.availability-label');
       const nativeButton = currentButton();
-      const nativeImg = gallery && gallery.querySelector('img');
-      const src = nativeImg && (nativeImg.currentSrc || nativeImg.src);
-      if (src && img.getAttribute('src') !== src) img.src = src;
-      img.hidden = !src;
       const availClone = nativeAvailability ? cleanClone(nativeAvailability) : null;
       const availSignature = availClone ? availClone.outerHTML : '';
       if (previousAvailability !== availSignature) {
@@ -203,7 +204,6 @@
     }
     const observer = new MutationObserver(schedule);
     observer.observe(form,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','disabled','aria-disabled']});
-    if (gallery) observer.observe(gallery,{subtree:true,attributes:true,attributeFilter:['src','srcset']});
     form.addEventListener('change',schedule);
     sync();
   }
