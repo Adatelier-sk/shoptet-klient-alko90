@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } fro
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-const cssFiles = ['alko90-style-1.css','category-style.css','product-style.css','custom-variants.css','shoptet-overrides.css'];
+const cssFiles = ['alko90-style-1.css','category-style.css','product-style.css','custom-variants.css','shoptet-overrides.css','homepage-style.css'];
 const jsFiles = ['Podpis_uni_w.js','alko-top-bar.js','alko-custom-cart.js','HP-slider-alko.js','produkt-odber-ono.js','alko-custom-cat-menu.js','kosik-osobnyodber-dropdown.js','pridat-do-kosika-kvantita.js','konkurencne-produkt.js','small-banner-carousel.js','custom_variants.js','product-script.js','category-tiles.js','distributor-flags.js','menu-helper.js'];
 const css = cssFiles.map(f => '/* '+f+' */\n'+readFileSync(join('src/css',f),'utf8').trim()).join('\n\n')+'\n';
 const modules = jsFiles.map(f => {

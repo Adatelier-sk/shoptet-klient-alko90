@@ -10,14 +10,12 @@
       @media (min-width:768px){
         #navigation{overflow:visible !important}
         #navigation .menu-level-1 > li{border:0 !important}
-        #navigation .menu-level-1 > li > a{padding:25px 15px !important;margin:0 !important;color:#fff}
         #navigation .menu-level-1 > li > a > b{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;text-decoration:none !important}
         #navigation .menu-level-1 > li.ext > a > b::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border-right:1.2px solid currentColor;border-bottom:1.2px solid currentColor;transform:rotate(45deg);vertical-align:3px;opacity:.7}
         #navigation .menu-level-1 > li:hover > a,
         #navigation .menu-level-1 > li.exp > a{color:#c0714f !important}
         #navigation .menu-level-1 > li:hover > a > b,
         #navigation .menu-level-1 > li.exp > a > b{text-decoration:underline 2px #c0714f !important;text-underline-offset:9px !important}
-       .navigation-in {line-height: 16px;}
        
         #navigation .navigation-in ul.menu-level-2{display:none !important;top:100% !important;margin-top:16px !important;left:0;width:100%;padding:40px 50px 50px !important;background:#f4f4f4 !important;border:0 !important;box-shadow:0 10px 30px rgba(0,0,0,.08);grid-template-columns:repeat(2,max-content);column-gap:60px;row-gap:22px;align-content:start;justify-content:start;min-height:370px}
         #navigation .menu-level-1 > li.ext:hover > ul.menu-level-2,

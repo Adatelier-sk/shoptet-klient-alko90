@@ -2,7 +2,7 @@
   const init = () => {
     const css = `
       @media (min-width:768px){
-        #header .navigation-buttons a.cart-count[data-target="cart"]{display:flex;align-items:center;height:50px;line-height:1;padding:0 20px;background:#2b7a5a;color:#fff;border-radius:4px;font-size:14px;transition:background .2s ease-out}
+        #header .navigation-buttons a.cart-count[data-target="cart"]{display:flex;align-items:center;height:50px;line-height:1;padding:0 20px;background:#2b7a5a;color:#fff;font-size:14px;transition:background .2s ease-out}
         #header .navigation-buttons a.cart-count[data-target="cart"]:hover,
         #header .navigation-buttons a.cart-count[data-target="cart"]:focus{background:#236649;color:#fff}
         #header .navigation-buttons a.cart-count[data-target="cart"]::before{content:"";display:block;flex:0 0 auto;width:26px;height:26px;margin:0 14px 0 0;font-size:0;line-height:0;background:url("${alkoAsset('cart-white.png')}") no-repeat center/contain}

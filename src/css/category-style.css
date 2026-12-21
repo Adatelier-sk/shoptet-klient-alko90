@@ -1,16 +1,13 @@
 /* Alko90 category — native Shoptet listing, filters and category links. */
-/* Retain pre-existing global defaults for non-category product listings. */
-.products-block>div .p .p-bottom{padding:0}
-.slider-content{height:0;padding:0 20px}
 .type-category {
-  --cat-ink:#2D241B;
-  --cat-muted:#66605a;
+  --cat-ink:var(--alko-brand-ink);
+  --cat-muted:var(--alko-muted-color);
   --cat-cream:#f8f4ee;
   --cat-line:#e8e1d8;
   --cat-green:#287457;
   --cat-green-dark:#205b45;
   --cat-accent:#713730;
-  --cat-sale:#b83239;
+  --cat-sale:var(--alko-sale-color);
   --cat-radius:16px;
 }
 .type-category .breadcrumbs{padding:16px 0}

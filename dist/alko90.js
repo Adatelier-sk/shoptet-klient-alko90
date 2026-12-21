@@ -88,7 +88,7 @@ try {
   const init = () => {
     const css = `
       @media (min-width:768px){
-        #header .navigation-buttons a.cart-count[data-target="cart"]{display:flex;align-items:center;height:50px;line-height:1;padding:0 20px;background:#2b7a5a;color:#fff;border-radius:4px;font-size:14px;transition:background .2s ease-out}
+        #header .navigation-buttons a.cart-count[data-target="cart"]{display:flex;align-items:center;height:50px;line-height:1;padding:0 20px;background:#2b7a5a;color:#fff;font-size:14px;transition:background .2s ease-out}
         #header .navigation-buttons a.cart-count[data-target="cart"]:hover,
         #header .navigation-buttons a.cart-count[data-target="cart"]:focus{background:#236649;color:#fff}
         #header .navigation-buttons a.cart-count[data-target="cart"]::before{content:"";display:block;flex:0 0 auto;width:26px;height:26px;margin:0 14px 0 0;font-size:0;line-height:0;background:url("${alkoAsset('cart-white.png')}") no-repeat center/contain}
@@ -146,68 +146,7 @@ try {
     }).filter(Boolean);
     if (!groups.length) return;
 
-    const style = document.createElement('style');
-    style.id = 'tips-section-style';
-    style.textContent = `
-      .tips-section{position:relative;isolation:isolate;margin:60px auto;padding:50px 0}
-      .tips-section::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#faf6f1;z-index:-1}
-      .tips-header{text-align:center;margin-bottom:30px}
-      .tips-title{margin:0 0 18px;font-size:38px;font-weight:800;line-height:1.15;color:#2b2118}
-      .tips-subtitle{max-width:620px;margin:0 auto !important;font-size:16px;font-weight:400;line-height:1.5;color:#8a8a8a}
-      .tips-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 16px;margin-bottom:40px}
-      .tips-tab{background:#fff;border:1px solid #e6dfd6;border-radius:999px;padding:8px 28px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#2b2118;cursor:pointer;transition:color .2s,border-color .2s}
-      .tips-tab:hover{color:#713730;border-color:#713730;}
-      .tips-tab.is-active{color:#fff;border-color:transparent;background:#713730;}
-      .tips-section .tips-panel{display:none !important;padding:0 !important;overflow:hidden !important}
-      .tips-section .tips-panel.is-active{display:block !important}
-      .tips-section .tips-panel > *:not(.product-slider){display:none !important}
-      .tips-section .product-slider{width:auto !important;margin:0 !important;padding:4px 0 !important;overflow:hidden !important}
-      .tips-section .product-slider > *:not(.products-block){display:none !important}
-      .tips-section .products-block{display:flex !important;flex-wrap:nowrap !important;width:auto !important;margin:0 -8px !important;transition:transform .45s ease}
-      .tips-section .products-block > *{display:block !important;flex:0 0 20% !important;width:20% !important;max-width:none !important;margin:0 !important;padding:0 8px !important;border:0 !important;box-shadow:none !important}
-      .tips-section .products-block > * .product{width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;border:0 !important}
-      .tips-section .products-block .p{display:flex !important;flex-direction:column;width:100% !important;height:100%;padding:18px !important;text-align:left;background:#fff;border:1px solid #ece6df !important;border-radius:16px;transition:box-shadow .25s}
-      .tips-section .products-block .p:hover{box-shadow:0 6px 16px rgba(43,33,28,.1)}
-      .tips-section .products-block .p .p-code{display:none !important}
-      .tips-section .products-block .p .flags .flag{border-radius:999px;padding:4px 10px}
-      .tips-section .products-block .p .p-in{display:flex;flex-direction:column;flex:1;padding:0 !important}
-      .tips-section .products-block .p .p-in-in{order:0}
-      .tips-section .products-block .p .name{padding:0 !important;margin:10px 0 8px;font-weight:700;color:#2b2118;min-height:0 !important;height:auto !important}
-      .tips-section .products-block .p .availability span{color:#2e8a57;font-weight:600}
-      .tips-section .products-block .p .availability > span:first-child::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#2e8a57;vertical-align:1px}
-      .tips-section .products-block .p .osobny-odber{order:1;margin:4px 0 0;font-size:13px}
-      .tips-section .products-block .p .p-bottom{order:2;margin-top:auto;padding:12px 0 0 !important}
-      .tips-section .products-block .p .prices{padding:0 !important;margin:8px 0}
-      .tips-section .products-block .p .price-final,.tips-section .products-block .p .price-final strong{padding:0 !important;margin:0 !important}
-      .tips-section .products-block .p .price-final strong{font-size:20px;color:inherit}
-      .tips-section .products-block .p .p-bottom > div .p-tools{display:block !important;width:100%;margin-top:10px;padding:0 !important}
-      .tips-section .products-block .p .p-tools form{display:block !important;width:100%}
-      .tips-section .products-block .p .p-tools .quantity{display:none !important}
-      .tips-section .products-block .p .p-tools .btn{font-weight: 600 !important;display:flex !important;align-items:center;justify-content:center;width:100% !important;margin:0 !important;padding:6px 16px;border:0;border-radius:999px;background:#713730;color:#fff;font-weight:700}
-      .tips-section .products-block .p img{max-width:100% !important;height:auto !important}
-      @media (max-width:1199px){.tips-section .products-block > *{flex-basis:33.3333% !important;width:33.3333% !important}}
-      @media (min-width:768px) and (max-width:1199px){
-        .tips-tabs{flex-wrap:nowrap;gap:10px}
-        .tips-tab{font-size:13px;white-space:nowrap;padding:10px 18px}
-      }
-      @media (max-width:767px){
-        .tips-title{font-size:28px}
-        .tips-subtitle{font-size:14px}
-        .tips-tabs{gap:8px;margin-bottom:30px}
-        .tips-tab{padding:10px 18px}
-        .tips-section .products-block > *{flex-basis:50% !important;width:50% !important;padding:0 5px !important}
-        .tips-section .products-block{margin:0 -5px !important}
-        .tips-section .products-block .p{padding:12px !important}
-      }
-      .tips-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-      .tips-nav__btn{width:50px;height:50px;flex:0 0 50px;border:0;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:#2D241B;cursor:pointer;transition:background .2s,opacity .2s}
-      .tips-nav__btn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8}
-      .tips-nav__btn:not(:disabled):hover{background:#493b2e}
-      .tips-nav__btn:focus-visible{outline:2px solid #713730;outline-offset:3px}
-      .tips-nav__btn:disabled{opacity:.5;cursor:default}
-      @media(prefers-reduced-motion:reduce){.tips-nav__btn{transition:none}}
-    `;
-    document.head.appendChild(style);
+
 
     const section = document.createElement('div');
     section.className = 'tips-section';
@@ -419,14 +358,12 @@ try {
       @media (min-width:768px){
         #navigation{overflow:visible !important}
         #navigation .menu-level-1 > li{border:0 !important}
-        #navigation .menu-level-1 > li > a{padding:25px 15px !important;margin:0 !important;color:#fff}
         #navigation .menu-level-1 > li > a > b{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;text-decoration:none !important}
         #navigation .menu-level-1 > li.ext > a > b::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border-right:1.2px solid currentColor;border-bottom:1.2px solid currentColor;transform:rotate(45deg);vertical-align:3px;opacity:.7}
         #navigation .menu-level-1 > li:hover > a,
         #navigation .menu-level-1 > li.exp > a{color:#c0714f !important}
         #navigation .menu-level-1 > li:hover > a > b,
         #navigation .menu-level-1 > li.exp > a > b{text-decoration:underline 2px #c0714f !important;text-underline-offset:9px !important}
-       .navigation-in {line-height: 16px;}
        
         #navigation .navigation-in ul.menu-level-2{display:none !important;top:100% !important;margin-top:16px !important;left:0;width:100%;padding:40px 50px 50px !important;background:#f4f4f4 !important;border:0 !important;box-shadow:0 10px 30px rgba(0,0,0,.08);grid-template-columns:repeat(2,max-content);column-gap:60px;row-gap:22px;align-content:start;justify-content:start;min-height:370px}
         #navigation .menu-level-1 > li.ext:hover > ul.menu-level-2,
@@ -842,24 +779,7 @@ try {
   const DORUCENIE_UZAVIERKA_HODINA = 24;
   const DNI = ["Ne", "Po", "Ut", "St", "Št", "Pi", "So"];
 
-  const BENEFIT_CSS = `
-.benefitBanner.benefit-presunuty{display:block!important;width:100%;margin:24px 0 0;padding:0 0 24px;border-bottom:1px solid #e5e5e5;text-align:left}
-.benefitBanner.benefit-presunuty .benefitBanner__item{display:grid!important;grid-template-columns:56px minmax(0,1fr) minmax(0,1.5fr);column-gap:12px;align-items:center;width:auto!important;max-width:none!important;margin:0 0 20px!important;padding:0!important;border:0!important;text-align:left!important;color:#2b2620}
-.benefitBanner.benefit-presunuty .benefitBanner__item:last-child{margin-bottom:0!important}
-.benefitBanner.benefit-presunuty .benefitBanner__picture{width:35px!important;height:auto!important;margin:0!important;align-self:center}
-.benefitBanner.benefit-presunuty .benefitBanner__img{display:block;width:35px!important;height:auto!important;max-width:none!important}
-.benefitBanner.benefit-presunuty .benefitBanner__content{display:contents!important}
-.benefitBanner.benefit-presunuty .benefitBanner__title{display:block;margin:0!important;text-transform:uppercase;color:#2b2620;font-size:11px;}
-.benefitBanner.benefit-presunuty .benefitBanner__data{margin:0!important;color:#2b2620;font-size:14px;}
-.benefitBanner.benefit-presunuty .benefit-odkaz{color:#c27b4f;text-decoration:underline;cursor:pointer}
-.benefitBanner.benefit-presunuty .benefit-odkaz:hover{text-decoration:none}
-@media (max-width:600px){
-.benefitBanner.benefit-presunuty .benefitBanner__item{grid-template-columns:44px minmax(0,1fr);row-gap:4px}
-.benefitBanner.benefit-presunuty .benefitBanner__picture,.benefitBanner.benefit-presunuty .benefitBanner__img{width:44px!important}
-.benefitBanner.benefit-presunuty .benefitBanner__picture{grid-row:span 2}
-.benefitBanner.benefit-presunuty .benefitBanner__data{grid-column:2}
-}
-`;
+
 
   function datumDorucenia() {
     const d = new Date();
@@ -906,13 +826,6 @@ try {
     const banner = document.querySelector(".benefitBanner.position--benefitProduct");
     const ciel = document.querySelector(".social-buttons-wrapper");
     if (!banner || !ciel) return;
-
-    if (!document.getElementById("benefit-banner-css")) {
-      const style = document.createElement("style");
-      style.id = "benefit-banner-css";
-      style.textContent = BENEFIT_CSS;
-      document.head.appendChild(style);
-    }
 
     if (ciel.nextElementSibling !== banner) ciel.after(banner);
     banner.classList.add("benefit-presunuty");
