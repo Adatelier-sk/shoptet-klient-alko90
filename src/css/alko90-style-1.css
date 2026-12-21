@@ -95,3 +95,13 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .carousel-control.left{left:5px;}
 .carousel-control.right{right:5px}
 }
+
+/* Match category prices across homepage product cards and the custom tips slider. */
+.type-index .p .price-final,
+.tips-section .products-block .p .price-final{color:#2D241B;}
+.type-index .p .price-final strong,
+.tips-section .products-block .p .price-final strong{color:inherit;}
+.type-index .p:has(.price-standard,.price-save,.flag-action) .prices .price-final,
+.tips-section .products-block .p:has(.price-standard,.price-save,.flag-action) .prices .price-final{color:#b83239;}
+.type-index .p .price-standard,
+.tips-section .products-block .p .price-standard{color:#66605a;}

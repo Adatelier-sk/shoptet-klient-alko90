@@ -43,7 +43,7 @@
       .tips-section .products-block .p .p-bottom{order:2;margin-top:auto;padding:12px 0 0 !important}
       .tips-section .products-block .p .prices{padding:0 !important;margin:8px 0}
       .tips-section .products-block .p .price-final,.tips-section .products-block .p .price-final strong{padding:0 !important;margin:0 !important}
-      .tips-section .products-block .p .price-final strong{color:#e0284f;font-size:20px}
+      .tips-section .products-block .p .price-final strong{font-size:20px;color:inherit}
       .tips-section .products-block .p .p-bottom > div .p-tools{display:block !important;width:100%;margin-top:10px;padding:0 !important}
       .tips-section .products-block .p .p-tools form{display:block !important;width:100%}
       .tips-section .products-block .p .p-tools .quantity{display:none !important}
@@ -62,13 +62,14 @@
         .tips-section .products-block > *{flex-basis:50% !important;width:50% !important;padding:0 5px !important}
         .tips-section .products-block{margin:0 -5px !important}
         .tips-section .products-block .p{padding:12px !important}
-         .tips-nav__btn{background:#713730;border-radius:50px;}
       }
-      .tips-nav{display:flex;justify-content:flex-end;gap:3px;margin-top:20px}
-      .tips-nav__btn{width:50px;height:50px;border:0;padding:0;display:flex;align-items:center;justify-content:center;background:#2b2118;cursor:pointer;transition:background .2s}
+      .tips-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+      .tips-nav__btn{width:50px;height:50px;flex:0 0 50px;border:0;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:#2D241B;cursor:pointer;transition:background .2s,opacity .2s}
       .tips-nav__btn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8}
-      .tips-nav__btn:disabled{background:#713730;cursor:default;border-radius:99px;}
-      .tips-nav__btn:disabled svg{stroke:#c4c4c4}
+      .tips-nav__btn:not(:disabled):hover{background:#493b2e}
+      .tips-nav__btn:focus-visible{outline:2px solid #713730;outline-offset:3px}
+      .tips-nav__btn:disabled{opacity:.5;cursor:default}
+      @media(prefers-reduced-motion:reduce){.tips-nav__btn{transition:none}}
     `;
     document.head.appendChild(style);
 
