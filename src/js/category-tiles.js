@@ -2,8 +2,31 @@
   if (!document.body.classList.contains('type-category')) return;
   const attributes = ['src', 'data-src', 'srcset', 'data-srcset'];
   let scheduled = false;
+  function updateCount() {
+    const heading = document.querySelector('.category-top h1.category-title');
+    if (!heading) return;
+    const existing = heading.parentElement.querySelector('.alko-category-count');
+    // Use Shoptet's total, not the number of cards on the current page.
+    const pagination = document.querySelector('#category-header .category-header-pagination');
+    const total = document.querySelector('.listingControls .itemsTotal strong') ||
+      (pagination && /položiek\s+celkom/i.test(pagination.textContent) && pagination.querySelector('strong:last-of-type')) ||
+      document.querySelector('#filters .filter-total-count strong');
+    const raw = total ? total.textContent.replace(/[\s\u00a0\u202f]/g, '') : '';
+    if (!/^\d+$/.test(raw)) {
+      if (existing) existing.remove();
+      return;
+    }
+    const number = Number(raw);
+    const noun = number === 1 ? 'produkt' : number >= 2 && number <= 4 ? 'produkty' : 'produktov';
+    const label = number.toLocaleString('sk-SK') + ' ' + noun;
+    const count = existing || document.createElement('p');
+    count.className = 'alko-category-count';
+    if (count.textContent !== label) count.textContent = label;
+    if (heading.nextElementSibling !== count) heading.after(count);
+  }
   function update() {
     scheduled = false;
+    updateCount();
     document.querySelectorAll('li > a > span.image').forEach(image => {
       const anchor = image.parentElement;
       const text = anchor.querySelector('span.text');
@@ -36,6 +59,6 @@
   }
   update();
   new MutationObserver(schedule).observe(document.body, {
-    childList: true, subtree: true, attributes: true, attributeFilter: attributes
+    childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: attributes
   });
 })();

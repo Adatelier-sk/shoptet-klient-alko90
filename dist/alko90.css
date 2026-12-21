@@ -116,11 +116,15 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .type-category .breadcrumbs{padding:16px 0}
 .type-category .aside-indented .breadcrumbs,.type-category .aside-indented .category-top{max-width:100%}
 
-/* Title band inspired by the previous Alko90 category header. */
+/* Plain category heading with Shoptet's live listing total underneath. */
 .type-category .category-top .category-title {
-  color:#fff;background:var(--cat-ink);border:0;border-radius:var(--cat-radius);
-  margin:0 0 24px;padding:24px 28px;font-size:clamp(28px,3vw,42px);
-  font-weight:750;line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere;
+  color:var(--cat-ink);background:none;border:0;border-radius:0;
+  margin:0 0 6px;padding:0;font-size:clamp(32px,3.4vw,48px);
+  font-weight:750;line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere;
+}
+.type-category .category-top .category-title:not(:has(+ .alko-category-count)){margin-bottom:24px}
+.type-category .alko-category-count{
+  color:var(--cat-muted);font-size:14px;font-weight:500;line-height:1.5;margin:0 0 24px;
 }
 .type-category .category-perex,.type-category .category-description {
   color:var(--cat-muted);line-height:1.7;
@@ -189,7 +193,7 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 /* Toolbar: desktop buttons, native dropdown on narrower screens. */
 .type-category #category-header {
   padding:10px 12px;background:var(--cat-cream);border:0;border-radius:var(--cat-radius);
-  color:var(--cat-ink);margin:0 0 18px;gap:12px;align-items:center;
+  color:var(--cat-ink);margin:0 0 18px;gap:10px 16px;align-items:center;flex-wrap:wrap;
 }
 .type-category .category-header-pagination{font-size:13px;color:var(--cat-muted);line-height:1.5}
 .type-category .category-header-pagination strong{color:var(--cat-ink)}
@@ -199,18 +203,16 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .type-category .listSorting__control{font-size:13px;font-weight:650;color:var(--cat-ink)}
 .type-category .listSorting__control--current{background:var(--cat-ink);color:#fff}
 @media(min-width:1200px){
-  .type-category .listSorting{display:flex;align-items:center;gap:10px}
+  .type-category .listSorting{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0;flex-wrap:wrap;margin-left:auto}
   .type-category .listSorting::before{content:"Radiť podľa:";font-size:13px;color:var(--cat-muted)}
   .type-category .listSorting .sortingToggle{display:none}
-  .type-category #listSortingControls{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:0;background:none;border:0;box-shadow:none}
-  .type-category .listSorting__control{padding:8px 12px;background:#fff;border:0;border-radius:10px;white-space:nowrap}
+  .type-category #listSortingControls{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;width:auto;min-width:0;max-width:100%;height:auto;max-height:none;overflow:visible;padding:0;background:none;border:0;box-shadow:none}
+  .type-category .listSorting__control{flex:0 0 auto;width:auto;min-width:0;max-width:100%;padding:8px 12px;background:#fff;border:0;border-radius:999px;white-space:nowrap;text-align:center}
   .type-category .listSorting__control--current{background:var(--cat-ink);color:#fff}
   .type-category .listSorting__control:not(.listSorting__control--current):hover{background:#e8e1d8}
 }
 
-/* Product cards: three spacious columns on desktop, no extra data requests. */
-.type-category #products.products-block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.type-category #products .product{width:auto;min-width:0;padding:0;margin:0;border:0;float:none}
+/* Product cards: native Shoptet columns and spacing; style only the card interior. */
 .type-category #products .product>.p {
   box-sizing:border-box;min-width:0;padding:16px!important;border:1px solid var(--cat-line)!important;
   border-radius:var(--cat-radius);justify-content:flex-start;box-shadow:none;
@@ -323,7 +325,6 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 }
 @media(max-width:1199px){
   .type-category ul.subcategories li{width:calc((100% - 48px)/4)}
-  .type-category #products.products-block{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:991px){
   .type-category #productsTop{grid-template-columns:1fr;gap:10px}
@@ -331,13 +332,13 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
   .type-category #productsTop .image{flex-basis:68px;width:68px}
 }
 @media(max-width:767px){
-  .type-category .category-top .category-title{padding:18px 20px;margin-bottom:16px}
+  .type-category .category-top .category-title{font-size:32px}
+  .type-category .alko-category-count{font-size:13px;margin-bottom:18px}
   .type-category ul.subcategories{gap:10px;margin-bottom:20px}
   .type-category ul.subcategories li{width:calc((100% - 10px)/2)}
   .type-category ul.subcategories .sc-tile>a{border-radius:12px}
   .type-category .sc-tile .sc-box{padding:6px 3px;left:2px;right:2px;min-height:28px}
   .type-category #category-header{padding:10px;flex-wrap:wrap;gap:8px}
-  .type-category #products.products-block{gap:10px}
   .type-category #products .product>.p{padding:10px!important;border-radius:12px}
   .type-category #products .p>.image{margin-bottom:8px;padding:2px}
   .type-category #products .p>.image>img{height:clamp(110px,35vw,180px)}
