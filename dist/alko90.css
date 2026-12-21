@@ -189,6 +189,11 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .type-category #productsTop .name{color:var(--cat-ink);font-size:14px;font-weight:700;line-height:1.4}
 .type-category #productsTop .p-code,.type-category .products-top-wrapper .button-wrapper{display:none}
 .type-category #productsTop .price-final{color:var(--cat-ink);font-size:18px;font-weight:800;white-space:nowrap}
+@media(min-width:992px){
+  /* Match the title/price baseline even when a bestseller has a shorter name. */
+  .type-category #productsTop .p-in{align-self:stretch}
+  .type-category #productsTop .name{display:block;min-height:2.8em}
+}
 
 /* Toolbar: desktop buttons, native dropdown on narrower screens. */
 .type-category #category-header {
@@ -305,7 +310,8 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 }
 .type-category .filter-total-count{color:var(--cat-muted);font-size:13px}
 @media(min-width:768px){
-  .type-category .filters-unveil-button-wrapper{display:none}
+  /* Match the edges of the native product-card gutters. */
+  .type-category #category-header{margin-inline:10px;margin-bottom:12px}
   .type-category .sidebar-indented .content .category-top{margin-left:-20px;margin-right:-20px}
   .type-category .sidebar .sidebar-inner{margin-top:0;padding-top:0}
 }
@@ -339,6 +345,15 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
   .type-category ul.subcategories .sc-tile>a{border-radius:12px}
   .type-category .sc-tile .sc-box{padding:6px 3px;left:2px;right:2px;min-height:28px}
   .type-category #category-header{padding:10px;flex-wrap:wrap;gap:8px}
+  .type-category .filters-unveil-button-wrapper .unveil-button{
+    background:var(--cat-cream);color:var(--cat-ink);border:0;border-radius:12px;font-weight:700;
+  }
+  .type-category .filters-unveil-button-wrapper .unveil-button:hover{
+    background:var(--cat-line);color:var(--cat-ink);
+  }
+  .type-category .filters-unveil-button-wrapper .unveil-button:focus-visible{
+    outline:2px solid var(--cat-accent);outline-offset:3px;
+  }
   .type-category #products .product>.p{padding:10px!important;border-radius:12px}
   .type-category #products .p>.image{margin-bottom:8px;padding:2px}
   .type-category #products .p>.image>img{height:clamp(110px,35vw,180px)}
@@ -346,6 +361,9 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
   .type-category #products .name{font-size:13px;min-height:2.8em}
   .type-category #products .p-bottom>div .prices .price-final{font-size:18px}
   .type-category #products .availability,.type-category #products .osobny-odber{font-size:11px}
+  /* Reserve the same two-line block for adjacent mobile cards, so prices align. */
+  .type-category.columns-mobile-2 #products .availability,
+  .type-category.columns-mobile-2 #products .osobny-odber{min-height:2.9em}
   .type-category #products .flag.flag-oficialny-distributor{width:44px}
 }
 @media(prefers-reduced-motion:reduce){
