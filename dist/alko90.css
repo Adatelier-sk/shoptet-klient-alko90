@@ -999,8 +999,8 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .ordering-process details.radio-wrapper > :not(summary) [data-testid="billingMethodPrice"] {visibility: hidden;}
 
 /* Registered customer sign-in notice, exclusively on the third checkout step. */
-.ordering-process.in-krok-2 .cart-content > .helper {
-  background: var(--checkout-ink);
+body.in-krok-2 #checkoutContent .helper:not(.order-summary-item) {
+  background-color: var(--checkout-ink, #2d241b) !important;
   color: #fff;
   border: 0;
   border-radius: var(--checkout-radius);
@@ -1008,13 +1008,13 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
   margin: 0 0 18px;
   line-height: 1.65;
 }
-.ordering-process.in-krok-2 .cart-content > .helper :is(a,a:hover,a:focus-visible) {
+body.in-krok-2 #checkoutContent .helper:not(.order-summary-item) :is(a,a:hover,a:focus-visible) {
   color: #fff;
   font-weight: 750;
   text-decoration: underline;
   text-underline-offset: .15em;
 }
-.ordering-process.in-krok-2 .cart-content > .helper a:focus-visible {
+body.in-krok-2 #checkoutContent .helper:not(.order-summary-item) a:focus-visible {
   outline-color: #fff;
 }
 
