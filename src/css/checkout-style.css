@@ -18,19 +18,31 @@
   color: var(--checkout-muted);
   font-weight: 650;
 }
-.ordering-process .cart-header .step.active > strong {
-  color: var(--checkout-ink);
-  font-weight: 800;
+/* Native numbers are generated on the link/strong, not on the list item. */
+.ordering-process .cart-header .step > :is(a,strong)::before {
+  background: #fff;
+  border-color: var(--checkout-line);
+  color: var(--checkout-muted);
 }
 .ordering-process .cart-header .step.completed > a {
-  color: var(--checkout-green);
+  color: var(--checkout-ink);
+}
+.ordering-process .cart-header .step.completed > a::before {
+  background: #713730;
+  border-color: #713730;
+  color: #fff;
 }
 .ordering-process .cart-header .step.completed > a:hover {
   color: var(--checkout-green-hover);
 }
-.ordering-process .cart-header .step.active > strong::before,
-.ordering-process .cart-header .step.active > strong::after {
-  border-color: var(--checkout-green);
+.ordering-process .cart-header .step.active > strong {
+  color: var(--checkout-green);
+  font-weight: 800;
+}
+.ordering-process .cart-header .step.active > strong::before {
+  background: #fff;
+  color: var(--checkout-green);
+  border: 2px solid var(--checkout-green);
 }
 .ordering-process .cart-inner :is(h2,h3,.h4) {
   color: var(--checkout-ink);
@@ -93,7 +105,7 @@
 .ordering-process .cart-inner .co-billing-address > fieldset,
 .ordering-process .cart-inner .co-box-additional,
 .ordering-process .order-summary-inner,
-.ordering-process .checkout-box .contact-box {
+.ordering-process .checkout-box {
   background: var(--checkout-cream);
   border: 0;
   border-radius: var(--checkout-radius);
@@ -105,9 +117,73 @@
 .ordering-process .cart-inner .co-billing-address > fieldset {
   margin-bottom: 0;
 }
+/* Box padding already supplies the inset; remove inherited heading top gaps. */
+.ordering-process .cart-inner .co-delivery-method > h2,
+.ordering-process .cart-inner .co-payment-method > h2,
+.ordering-process .cart-inner .co-contact-information > h2,
+.ordering-process .cart-inner .co-billing-address > fieldset > h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.ordering-process.in-kosik .cart-inner .summary {
+  margin-top: 20px;
+}
+
+/* Single contact panel; Shoptet still controls the collapsed/expanded .box. */
+.ordering-process .checkout-box {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.ordering-process .checkout-box .toggle-contacts {
+  position: relative;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 0 28px 0 0;
+  background: transparent;
+  color: var(--checkout-ink);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ordering-process .checkout-box .toggle-contacts::after {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0;
+  line-height: 1;
+  height: auto;
+  color: var(--checkout-muted);
+}
+.ordering-process .checkout-box .toggle-contacts:hover {
+  color: var(--checkout-green);
+  background: transparent;
+}
 .ordering-process .checkout-box .box {
   border: 0;
-  border-radius: var(--checkout-radius);
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+.ordering-process .checkout-box .box.visible {
+  border-top: 1px solid var(--checkout-line);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.ordering-process .checkout-box .contact-box.no-image {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.ordering-process .checkout-box .contact-box a {
+  color: var(--checkout-ink);
+  overflow-wrap: anywhere;
+}
+.ordering-process .checkout-box .contact-box a:hover {
+  color: var(--checkout-green);
 }
 .ordering-process .order-summary-inner .h4 {
   font-size: 21px;
@@ -157,6 +233,16 @@
 .ordering-process .shipping-billing-table .shipping-billing-name {
   color: var(--checkout-ink);
   font-weight: 650;
+}
+.ordering-process .shipping-billing-table .radio-wrapper input[type="radio"]:checked + label::before {
+  border-color: var(--checkout-green);
+}
+.ordering-process .shipping-billing-table .radio-wrapper input[type="radio"]:checked + label::after {
+  background-color: var(--checkout-green);
+}
+.ordering-process .shipping-billing-table .radio-wrapper input[type="radio"]:checked + label .shipping-billing-name,
+.ordering-process .shipping-billing-table .radio-wrapper input[type="radio"]:checked + label .billing-name {
+  color: var(--checkout-green);
 }
 .ordering-process .shipping-billing-table .payment-shipping-price.for-free,
 .ordering-process .radio-wrapper .rw-price-fallback {
@@ -247,10 +333,6 @@
   background: var(--checkout-cream);
   border-color: var(--checkout-line);
 }
-.ordering-process .checkout-box .toggle-contacts {
-  border-radius: 999px;
-  color: var(--checkout-ink);
-}
 
 /* Confirmation page — scoped to native completion classes only. */
 body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .box-bg-default {
@@ -269,6 +351,9 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
   .ordering-process .cart-header {margin-bottom: 20px;}
   .ordering-process .cart-header .step > :is(a,strong) {font-size: 12px;}
   .ordering-process .cart-inner .co-box {margin-bottom: 14px;}
+  .ordering-process .checkout-box {padding: 14px 16px;}
+  .ordering-process .cart-inner .co-delivery-method > h2,
+  .ordering-process .cart-inner .co-payment-method > h2 {margin-bottom: 12px;}
   .ordering-process .cart-inner .next-step {gap: 8px;}
   .ordering-process .cart-inner .next-step .btn {min-height: 44px;}
   .ordering-process .shipping-billing-table > .radio-wrapper {margin: 6px 0;}
