@@ -1,0 +1,97 @@
+body, h1, h2, h3, h4, h5, h6, p, li, a, span, strong, b, div {font-family: "Montserrat", sans-serif !important;}
+#header .header-bottom, .fitted .navigation-in ul{background-color:#000000;}
+.navigation-in>ul>li>a, .navigation-in ul.menu-level-2 a{color:white;}
+.btn.btn-cart, .btn.btn-conversion, a.btn.btn-cart, a.btn.btn-conversion{color:white;}
+.btn.btn-cart:hover, .btn.btn-conversion:hover, a.btn.btn-cart:hover, a.btn.btn-conversion:hover{color:white;}
+#footer{background-color:#2D241B;}
+.footer-bottom{background-color:#B2704C;}
+.top-navigation-menu {height: 50px;}
+.top-navigation-bar .container>div {align-content: center;}
+ul.top-navigation-bar-menu a {text-transform: uppercase;font-size: 12px;font-weight: 500;}
+.top-navigation-tools span, .top-navigation-tools a {text-transform: uppercase;font-size: 12px;font-weight: 500;}
+button.top-nav-button.top-nav-button-login.toggle-window {padding-right: 0 !important;}
+.top-navigation-bar .container {align-items: center;display: flex;padding-right: 0;}
+a.top-nav-button.top-nav-button-register {display:none;}
+.columns-mobile-2 .product-slider-holder .products-block .p .name, .products-block>div .p .p-bottom, .products-block>div .p .availability{text-align:left;}
+.benefitBanner.position--benefitHomepage{margin:40px auto;}
+.benefitBanner.position--benefitHomepage .benefitBanner__item{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:18px;align-content:start;padding:0 40px;}
+.benefitBanner.position--benefitHomepage .benefitBanner__picture{margin:0;}
+.benefitBanner.position--benefitHomepage .benefitBanner__img{height:42px;width:auto;}
+.benefitBanner.position--benefitHomepage .benefitBanner__content{display:contents}
+.benefitBanner.position--benefitHomepage .benefitBanner__title{font-size:13px;text-transform:uppercase;}
+.benefitBanner.position--benefitHomepage .benefitBanner__data{grid-column:1 / -1;font-size:12px;font-weight:500;}
+.benefitBanner.position--benefitHomepage .benefitBanner__data a{color:#713730;font-weight:700;text-decoration:underline}
+.benefitBanner.position--benefitHomepage .benefitBanner__data a:hover{text-decoration:none}
+.btn.btn-conversion{background-color:#2B7A5A;border-color:#2B7A5A;border-radius:30px;}
+.btn.btn-conversion:hover{background-color:#236649;border-color:#136649;}
+.p-to-cart-block .add-to-cart .quantity{width:334.5px;text-align:center;border-radius:30px;}
+.quantity{border:#2E7255 1px solid;border-radius:30px;}
+.quantity .decrease{border-right: solid 1px #2E7255;color:#2E7255;border-radius:30px 0 0 30px;}
+.quantity .increase{border-left:solid 1px #2E7255;color:#2E7255;background-color:#EAF1EE;border-radius:0 30px 30px 0;}
+.custom-footer__banner33.col-sm-6{width:100%;}
+.custom-footer__banner30.col-sm-6{display:none;}
+.quantity .decrease:hover:before, .quantity .increase:hover:before{background-color:#2E7255;color:white;}
+.quantity .decrease:hover:before{border-radius:30px 0 0 30px;}
+.quantity .increase:hover:before{border-radius:0 30px 30px 0;}
+.products-block>div:hover{box-shadow:unset;}
+.cart-widget-product-amount .quantity{border:solid 1px #2E7255;border-radius:30px;}
+.p-to-cart-block{flex-direction:column;align-items:flex-start;padding:20px;border-radius:16px;background:#FBF6EF;}
+.tips-section {margin: unset !important;}
+.welcome-wrapper.container-narrow {display: none;}
+.benefitBanner.benefit-presunuty{background:#FBF6EF;border-radius:16px;padding:20px !important;border-bottom:none !important;}
+.p-thumbnails a img{border-radius:16px;margin-left:5px;}
+.p-thumbnails a.highlighted img{border:solid 2px #9C6431}
+.wide .p-image{border-radius:30px;}
+.products-block>div .p{justify-content:space-between;margin-bottom: 0;display: flex !important;flex-direction: column;width: 100% !important;height: 100%;padding: 18px !important;text-align: left;background: #fff;border: 1px solid #ece6df !important;border-radius: 16px;transition: box-shadow .25s;}
+.products-block>div .p .availability, .availability-amount{font-weight:600;}
+.cart-table .p-quantity .quantity {border:solid 1px #2E7255;border-radius:30px;}
+@media (min-width: 992px) {
+.site-name {flex: 0 1 20% !important;}
+.navigation-buttons {flex: 0 1 25% !important;}
+.search {flex: 0 1 55% !important;}
+#header .site-name a img {max-height: 80px;}
+.banners-row{display:flex}
+.banners-row::before,.banners-row::after{display:none}
+.banners-row > .col-sm-8 > .carousel{position:absolute;inset:0}
+.banners-row .carousel-inner{height:100%;min-height:0 !important}
+.banners-row > .col-sm-8{z-index:0}
+.popup-widget.cart-widget {top: 204px !important;}
+.benefitBanner.position--benefitHomepage .benefitBanner__item {position: relative;}
+.benefitBanner.position--benefitHomepage .benefitBanner__item:not(:last-child)::after {content: "";position: absolute;top: 10%;right: 0;width: 1px;height: 80%;background: #e3e0dc;}
+}
+@media (min-width: 768px) {
+.search-form {border: 1px solid lightgray;border-radius: 4px;overflow: hidden;}
+form#formSearchForm fieldset {width: 100%;}
+input.query-input.form-control.search-input.js-search-input {padding-left: 25px;}
+.search-input-icon {font-size: 20px;background: #713730;color: #fff;}
+.search-input-icon {height: 50px;right: -25px;width: 50px;left: unset;}
+.navigation-in ul li a b {font-weight: 600;font-size: 14px;text-transform: uppercase;}
+.top-navigation-tools .top-nav-button-login{display:inline-flex;align-items:center;gap:8px}
+.top-navigation-tools .top-nav-button-login::before{content:"";display:block;flex:0 0 auto;width:24px;height:24px;background:url("assets/account.png") no-repeat center/contain;font-size:0;margin:0}
+#navigation .menu-level-1 > li > a {padding: 25px 15px !important;margin: 0 !important;color: #fff;}
+.navigation-in {line-height: 16px;}
+}
+.desktop .banners-row {margin-top: 40px;}
+.next-to-carousel-banners {display: flex;flex-direction: column;gap: 25px;padding-left:25px;}
+@media (min-width: 768px) {
+#formSearchForm { border-radius: 999px; }
+#header a.cart-count { border-radius: 999px; }
+#header .header-bottom { background: transparent; }
+#header .menu-level-1 { border-radius: 16px; }
+#carousel .carousel-inner { border-radius: 16px; }
+.next-to-carousel-banners .banner-wrapper { border-radius: 16px; overflow: hidden; }
+.top-navigation-bar-menu > li > a { position: relative; }
+.top-navigation-bar-menu > li:not(:last-child) > a::after {content: "";position: absolute;top: 50%;right: 0;width: 1px;height: 14px;margin-top: -7px;background: #c9c9c9;}
+#header .header-bottom {border-style: unset;}
+.navigation-in {line-height: 0 !important;}
+.desktop .banners-row {margin-top: 5px;}
+#header .navigation-buttons a.cart-count[data-target="cart"] {border-radius: 30px !important;}
+#navigation {height: 55px;border-radius: 16px;}
+}
+@media (max-width:768px){
+.benefitBanner.position--benefitHomepage .benefitBanner__item{border-bottom: 1px solid #2d241b;padding-bottom: 24px;}
+.benefitBanner.position--benefitHomepage .benefitBanner__item:last-child{border-bottom:none;}
+.next-to-carousel-banners{padding-left:0;}
+.carousel-control.left{left:5px;}
+.carousel-control.right{right:5px}
+}
