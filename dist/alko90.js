@@ -1357,6 +1357,25 @@ try {
   if (!document.body.classList.contains('type-category')) return;
   const attributes = ['src', 'data-src', 'srcset', 'data-srcset'];
   let scheduled = false;
+  // Shoptet's native button links to the listing heading, not the top of the page.
+  // Delegate the click so it still works after filtering or loading more products.
+  const topSelector = '.listingControls .goToTop__button';
+  document.addEventListener('click', event => {
+    const button = event.target.closest && event.target.closest(topSelector);
+    if (!button || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top: 0, behavior: reducedMotion ? 'instant' : 'smooth'});
+  }, true);
+  function updateTopLink() {
+    document.querySelectorAll(topSelector).forEach(button => {
+      if (button.getAttribute('href') !== '#') button.setAttribute('href', '#');
+      if (button.getAttribute('aria-label') !== 'Hore na začiatok stránky') {
+        button.setAttribute('aria-label', 'Hore na začiatok stránky');
+      }
+    });
+  }
   function updateCount() {
     const heading = document.querySelector('.category-top h1.category-title');
     if (!heading) return;
@@ -1382,6 +1401,7 @@ try {
   function update() {
     scheduled = false;
     updateCount();
+    updateTopLink();
     document.querySelectorAll('li > a > span.image').forEach(image => {
       const anchor = image.parentElement;
       const text = anchor.querySelector('span.text');
