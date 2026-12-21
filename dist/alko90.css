@@ -252,7 +252,9 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .type-product .p-to-cart-block .add-to-cart-button:hover,
 .type-product .mini-product-cart:hover {background:var(--alko-green-dark);border-color:var(--alko-green-dark);}
 .type-product .mini-product-cart:disabled {opacity:.55;cursor:not-allowed;}
-.type-product .p-to-cart-block .add-to-cart {width:100%;max-width:100%;margin:0;}
+/* Reserve the second half of the purchase area for a future reservation action. */
+.type-product .p-to-cart-block .add-to-cart {width:50%;max-width:100%;margin:0;}
+.type-product .p-to-cart-block .add-to-cart-button {width:50%;}
 /* Keep both controls and their hover layers inside the quantity border. */
 .type-product .p-to-cart-block .add-to-cart .quantity {width:100%;max-width:100%;min-height:44px;--alko-quantity-radius:12px;border-radius:var(--alko-quantity-radius);}
 .type-product .p-to-cart-block .quantity .decrease {border-radius:calc(var(--alko-quantity-radius,12px) - 1px) 0 0 calc(var(--alko-quantity-radius,12px) - 1px);}
@@ -360,7 +362,9 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
   .type-product .p-image-wrapper .p-image {padding:12px;}
   .type-product .p-image-wrapper .p-main-image {max-width:340px;}
   .type-product .p-image-wrapper .p-main-image img {max-height:340px;}
-  .type-product .p-to-cart-block {padding:16px;gap:10px;}
+   .type-product .p-to-cart-block {padding:16px;gap:10px;}
+  .type-product .p-to-cart-block .add-to-cart,
+  .type-product .p-to-cart-block .add-to-cart-button {width:100%;}
   .type-product .p-short-description.alko-has-taste {grid-template-columns:minmax(0,1fr);gap:16px;}
   .type-product .alko-taste {padding:16px 0 0;border-left:0;border-top:1px solid var(--alko-line);}
   .type-product .basic-description {font-size:14px;}
