@@ -1,0 +1,198 @@
+/* Alko90 system notifications — native message text and links stay intact. */
+.messages.alko-toast-stack {
+  position: fixed !important;
+  inset: auto 24px calc(24px + env(safe-area-inset-bottom, 0px)) auto !important;
+  z-index: 99999 !important;
+  width: min(440px, calc(100vw - 48px)) !important;
+  max-width: none !important;
+  max-height: calc(100vh - 48px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+
+.messages.alko-toast-stack .msg-wrapper {
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+
+.messages.alko-toast-stack .msg-wrapper:last-child {
+  margin-bottom: 0 !important;
+}
+
+.messages .msg.alko-toast {
+  --alko-toast-bg: #f8f5ef;
+  --alko-toast-accent: #713730;
+  --alko-toast-icon-bg: #ede3da;
+  position: relative !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #2D241B !important;
+  background: var(--alko-toast-bg) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(45, 36, 27, .16) !important;
+  font: 500 14px/1.5 Montserrat, sans-serif;
+  text-align: left !important;
+  overflow: hidden !important;
+  pointer-events: auto !important;
+  animation: alkoToastIn 260ms ease-out both;
+}
+
+.messages .msg.alko-toast.msg-success {
+  --alko-toast-bg: #f0f7ef;
+  --alko-toast-accent: #327348;
+  --alko-toast-icon-bg: #dcebd9;
+}
+
+.messages .msg.alko-toast.msg-error,
+.messages .msg.alko-toast.msg-danger {
+  --alko-toast-bg: #fdf2ef;
+  --alko-toast-accent: #a22929;
+  --alko-toast-icon-bg: #f5dcd7;
+}
+
+.messages .msg.alko-toast.msg-warning {
+  --alko-toast-bg: #fbf3e5;
+  --alko-toast-accent: #98621a;
+  --alko-toast-icon-bg: #f3e6cf;
+}
+
+/* Disable the native decorative icon/close pseudo-elements, not message content. */
+.messages .msg.alko-toast::before,
+.messages .msg.alko-toast::after {
+  content: none !important;
+  display: none !important;
+}
+
+.messages .msg.alko-toast .container {
+  box-sizing: border-box;
+  display: block !important;
+  position: relative;
+  width: auto !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 20px 54px 20px 62px !important;
+  color: inherit !important;
+  background: transparent !important;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.messages .msg.alko-toast .container::before,
+.messages .msg.alko-toast .container::after {
+  content: none !important;
+}
+
+.messages .msg.alko-toast a:not(.btn) {
+  color: var(--alko-toast-accent) !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.messages .msg.alko-toast .alko-toast-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  transform: translateY(-50%);
+  color: var(--alko-toast-accent);
+  background: var(--alko-toast-icon-bg);
+  border-radius: 50%;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.messages .msg.alko-toast .alko-toast-close {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #2D241B;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+
+.messages .msg.alko-toast .alko-toast-close::before,
+.messages .msg.alko-toast .alko-toast-close::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.messages .msg.alko-toast .alko-toast-close::after {
+  transform: rotate(-45deg);
+}
+
+.messages .msg.alko-toast .alko-toast-close:hover {
+  background: rgba(45, 36, 27, .08);
+}
+
+.messages .msg.alko-toast .alko-toast-close:focus-visible {
+  outline: 2px solid #713730;
+  outline-offset: -3px;
+}
+
+.messages .msg.alko-toast.alko-toast-hide {
+  animation: alkoToastOut 220ms ease-in both;
+  pointer-events: none !important;
+}
+
+@keyframes alkoToastIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes alkoToastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(12px); }
+}
+
+@media (max-width: 767px) {
+  .messages.alko-toast-stack {
+    inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)) 12px !important;
+    width: auto !important;
+  }
+  .messages .msg.alko-toast .container {
+    padding: 16px 48px 16px 56px !important;
+    font-size: 13px;
+  }
+  .messages .msg.alko-toast .alko-toast-icon {
+    left: 14px;
+    width: 30px;
+    height: 30px;
+  }
+  .messages .msg.alko-toast .alko-toast-close { right: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .messages .msg.alko-toast,
+  .messages .msg.alko-toast.alko-toast-hide {
+    animation: none;
+  }
+}
