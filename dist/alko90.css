@@ -646,6 +646,16 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .star.star-on,.star.star-on::before,.star.star-half,.star.star-half::before{color:#2D241B!important;}
 
 /* homepage-style.css */
+/* Native main homepage carousel: retain horizontal position and move controls down. */
+.type-index #carousel .carousel-control {
+  top: auto;
+  bottom: 12px;
+}
+.type-index .adtl-cat-ikony-inner {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
 /* Homepage price logic and tips carousel — static styles, no runtime injection. */
 /* Match category prices across homepage product cards and the custom tips slider. */
 .type-index .p .price-final,
