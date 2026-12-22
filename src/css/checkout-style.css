@@ -303,7 +303,6 @@
 }
 .ordering-process #order-shipping-methods.alko-pickup-uniform-price > .alko-pickup-option [data-testid="billingMethodPrice"] {display:none;}
 .ordering-process .alko-pickup-hours {
-  flex:0 1 44%;
   margin-left:auto;
   color:var(--checkout-muted);
   font-size:11px;

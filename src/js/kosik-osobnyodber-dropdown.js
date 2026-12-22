@@ -1,10 +1,18 @@
 (function () {
   'use strict';
+  // The chosen shipping method and the visibility of the pickup list are
+  // separate states. A native selection change opens/closes the list only
+  // when the selected shipping ID actually changes.
+  function syncOpenState(state, selectedId, isPickup) {
+    if (!selectedId || selectedId === state.selectedId) return state;
+    return { selectedId: selectedId, open: Boolean(isPickup) };
+  }
+
   function init() {
     if (!document.body.classList.contains('in-krok-1')) return;
 
     var table = null;
-    var manuallyOpen = false;
+    var state = { selectedId: null, open: false };
     var queued = false;
     var fallbackIds = ['shipping-84', 'shipping-81', 'shipping-87', 'shipping-93'];
 
@@ -29,8 +37,7 @@
         '<span class="alko-pickup-heading"><strong>Osobný odber</strong><small class="alko-pickup-count"></small></span>' +
         '<span class="alko-pickup-price"></span>';
       button.addEventListener('click', function () {
-        var selected = pickupRows(table).some(function (row) { return radio(row).checked; });
-        manuallyOpen = selected || !manuallyOpen;
+        state.open = !state.open;
         render();
       });
       return button;
@@ -56,10 +63,7 @@
     function render() {
       var current = document.getElementById('order-shipping-methods');
       if (!current) return;
-      if (current !== table) {
-        table = current;
-        manuallyOpen = false;
-      }
+      if (current !== table) table = current;
       var rows = pickupRows(table);
       var toggle = table.querySelector(':scope > .alko-pickup-toggle');
       if (!rows.length) {
@@ -81,15 +85,20 @@
         addHours(row);
       });
 
-      var selected = rows.some(function (row) { return radio(row).checked; });
-      var open = selected || manuallyOpen;
+      var selectedRow = rows.find(function (row) { return radio(row).checked; });
+      var selected = Boolean(selectedRow);
+      var checked = table.querySelector('input[type="radio"][name="shippingId"]:checked');
+      state = syncOpenState(state, checked && checked.id, selected);
+      var open = state.open;
       table.classList.toggle('alko-pickup-open', open);
       table.classList.toggle('alko-pickup-selected', selected);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-controls', rows.map(function (row) { return row.id; }).filter(Boolean).join(' '));
 
       var n = rows.length;
-      setText(toggle.querySelector('.alko-pickup-count'), n + (n === 1 ? ' predajňa' : n < 5 ? ' predajne' : ' predajní'));
+      var count = n + (n === 1 ? ' predajňa' : n < 5 ? ' predajne' : ' predajní');
+      var selectedName = selectedRow && selectedRow.querySelector('.shipping-billing-name');
+      setText(toggle.querySelector('.alko-pickup-count'), !open && selectedName ? selectedName.textContent.trim() : count);
       toggle.classList.toggle('alko-pickup-awaiting', open && !selected);
       var prices = rows.map(function (row) { return row.querySelector('[data-testid="billingMethodPrice"]'); });
       var allFree = prices.every(function (price) { return price && price.classList.contains('for-free'); });
@@ -107,7 +116,6 @@
     }
     document.addEventListener('change', function (event) {
       if (!event.target.matches('#order-shipping-methods input[type="radio"][name="shippingId"]')) return;
-      manuallyOpen = false;
       schedule();
     });
     render();
