@@ -59,10 +59,6 @@ a.top-nav-button.top-nav-button-register {display:none;}
 .benefitBanner.position--benefitHomepage .benefitBanner__item:not(:last-child)::after {content: "";position: absolute;top: 10%;right: 0;width: 1px;height: 80%;background: #e3e0dc;}
 }
 @media (min-width: 768px) {
-/* Follow the native content inset rather than the outer container edge. */
-#header .container.header-top-wrapper,
-#header .container.header-bottom-wrapper,
-.top-navigation-bar .container{padding-inline:var(--alko-layout-gutter);}
 .search-form {border: 1px solid lightgray;border-radius: 4px;overflow: hidden;}
 form#formSearchForm fieldset {width: 100%;}
 input.query-input.form-control.search-input.js-search-input {padding-left: 25px;}
