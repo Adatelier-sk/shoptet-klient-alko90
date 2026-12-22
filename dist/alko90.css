@@ -1178,3 +1178,234 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
   .ordering-process .shipping-billing-table > .radio-wrapper {margin: 6px 0;}
   .ordering-process.in-kosik .cart-table {border: 0;}
 }
+
+/* mobile-menu-style.css */
+/* Alko90 — mobile navigation only; desktop mega-menu is untouched. */
+.alko-mm-panel,
+.alko-mm-backdrop {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Native fallback if the enhancement cannot initialize. */
+  body.navigation-window-visible #navigation:not(.alko-mm-ready) {
+    background: #fff !important;
+  }
+  body.navigation-window-visible #navigation:not(.alko-mm-ready) .navigation-in ul {
+    background: #fff !important;
+  }
+  body.navigation-window-visible #navigation:not(.alko-mm-ready) .navigation-in ul li > a,
+  body.navigation-window-visible #navigation:not(.alko-mm-ready) .navigation-in ul li > div > a {
+    color: #2D241B !important;
+  }
+
+  body.navigation-window-visible #navigation.alko-mm-ready {
+    position: fixed !important;
+    inset: var(--alko-mm-top, 0px) 0 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+
+  #navigation.alko-mm-ready > .navigation-in,
+  #navigation.alko-mm-ready > .navigation-close {
+    display: none !important;
+  }
+
+  #navigation.alko-mm-ready .alko-mm-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(45, 36, 27, .38);
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  #navigation.alko-mm-ready .alko-mm-panel {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+    width: calc(100% - 42px);
+    max-width: 420px;
+    background: #f8f5ef;
+    color: #2D241B;
+    border-radius: 0 16px 16px 0;
+    box-shadow: 8px 0 24px rgba(45, 36, 27, .12);
+    overflow: hidden;
+    font-family: Montserrat, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: alko-mm-enter .2s ease-out both;
+  }
+
+  @keyframes alko-mm-enter {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+
+  #navigation .alko-mm-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 16px 9px 20px;
+    background: #2D241B;
+    color: #fff;
+  }
+
+  #navigation .alko-mm-title {
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  #navigation .alko-mm-close {
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+  }
+
+  #navigation .alko-mm-close::before,
+  #navigation .alko-mm-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 2px;
+    width: 17px;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  #navigation .alko-mm-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  #navigation .alko-mm-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 18px 14px calc(22px + env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #navigation .alko-mm-group + .alko-mm-group {
+    margin-top: 24px;
+  }
+
+  #navigation .alko-mm-heading {
+    color: #2D241B;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 6px 10px;
+  }
+
+  #navigation .alko-mm-list {
+    overflow: hidden;
+    background: #fff;
+    border-radius: 12px;
+  }
+
+  #navigation .alko-mm-row,
+  #navigation .alko-mm-back {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    margin: 0;
+    color: #2D241B;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    text-align: left;
+    text-decoration: none;
+    font: 650 14px/1.4 Montserrat, sans-serif;
+    cursor: pointer;
+  }
+
+  #navigation .alko-mm-row + .alko-mm-row {
+    border-top: 1px solid #eee9e2;
+  }
+
+  #navigation .alko-mm-next::after,
+  #navigation .alko-mm-back::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    color: #713730;
+  }
+
+  #navigation .alko-mm-back {
+    justify-content: flex-start;
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-radius: 12px;
+    background: #eee8df;
+  }
+
+  #navigation .alko-mm-back::before {
+    transform: rotate(-135deg);
+  }
+
+  #navigation .alko-mm-row:focus-visible,
+  #navigation .alko-mm-back:focus-visible,
+  #navigation .alko-mm-close:focus-visible,
+  #navigation .alko-mm-all:focus-visible {
+    outline: 2px solid #713730;
+    outline-offset: -3px;
+  }
+
+  #navigation .alko-mm-row:active,
+  #navigation .alko-mm-back:active {
+    background: #ffcac424;
+    color: #713730;
+  }
+
+  #navigation .alko-mm-all {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    margin-top: 16px;
+    padding: 10px 15px;
+    background: #713730;
+    color: #fff;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #navigation.alko-mm-ready .alko-mm-panel { animation: none; }
+  }
+}
