@@ -1064,11 +1064,9 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .ordering-process .alko-pickup-awaiting .alko-pickup-count::after {content:" · Vyberte predajňu";}
 .ordering-process .alko-pickup-price {margin-left:auto;font-size:14px;font-weight:700;color:var(--checkout-green);}
 .ordering-process #order-shipping-methods:not(.alko-pickup-open) > .alko-pickup-option {display:none;}
-.ordering-process #order-shipping-methods > .alko-pickup-option {
-  margin-inline:24px 0;
-  width:calc(100% - 24px);
-  box-sizing:border-box;
-  border-radius:10px;
+/* Pickup rows use the same outer dimensions as the other shipping cards. */
+.ordering-process #order-shipping-methods > .alko-pickup-option > input[type="radio"] + label {
+  flex-wrap:nowrap;
 }
 .ordering-process #order-shipping-methods.alko-pickup-uniform-price > .alko-pickup-option [data-testid="billingMethodPrice"] {display:none;}
 .ordering-process .alko-pickup-hours {
@@ -1081,11 +1079,6 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
   white-space:pre-line;
 }
 .ordering-process .alko-pickup-hours-source {display:none;}
-@media (max-width:767px) {
-  .ordering-process #order-shipping-methods > .alko-pickup-option {margin-inline:12px 0;width:calc(100% - 12px);}
-  .ordering-process #order-shipping-methods > .alko-pickup-option > label {flex-wrap:wrap;}
-  .ordering-process .alko-pickup-hours {flex-basis:100%;margin-left:0;text-align:left;}
-}
 
 /* Registered customer sign-in notice, exclusively on the third checkout step. */
 body.in-krok-2 #checkoutContent .helper:not(.order-summary-item) {
