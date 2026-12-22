@@ -8,6 +8,16 @@
   padding-right: 20px;
 }
 
+/* The desktop banner composition uses absolute carousel positioning inside the row.
+   Cancel the row's negative gutters so its visible edges match the cards below. */
+@media (min-width:992px) {
+  .type-index #content > .banners-row {margin-inline:0;}
+}
+@media (max-width:767px) {
+  /* Keep the requested 20px on the inner icon block; avoid a second outer inset. */
+  .type-index .adtl-cat-ikony {padding-inline:0;}
+}
+
 /* Homepage price logic and tips carousel — static styles, no runtime injection. */
 /* Match category prices across homepage product cards and the custom tips slider. */
 .type-index .p .price-final,

@@ -12,6 +12,20 @@
 }
 .type-category .breadcrumbs{padding:16px 0}
 .type-category .aside-indented .breadcrumbs,.type-category .aside-indented .category-top{max-width:100%}
+/* Use the same inner edge as the product page and footer. */
+@media (min-width:768px) {
+  .type-category #content-wrapper > .breadcrumbs {
+    width:calc(100% - 2 * var(--alko-layout-gutter));
+    margin-inline:var(--alko-layout-gutter);
+  }
+  .type-category #content > .category-top {
+    margin-inline:0;
+  }
+  .type-category #content-wrapper > .benefitBanner {
+    width:calc(100% - 2 * var(--alko-layout-gutter));
+    margin-inline:auto;
+  }
+}
 
 /* Plain category heading with Shoptet's live listing total underneath. */
 .type-category .category-top .category-title {
@@ -208,9 +222,23 @@
 .type-category .filter-total-count{color:var(--cat-muted);font-size:13px}
 @media(min-width:768px){
   /* Match the edges of the native product-card gutters. */
-  .type-category #category-header{margin-inline:10px;margin-bottom:12px}
-  .type-category .sidebar-indented .content .category-top{margin-left:-20px;margin-right:-20px}
+  .type-category #category-header{margin-inline:0;margin-bottom:12px}
+  .type-category #content > .sidebar.sidebar-left{margin-inline:0}
   .type-category .sidebar .sidebar-inner{margin-top:0;padding-top:0}
+  /* On smaller desktops the native wrapper has only its 1px edge.
+     Choose a matching gutter at each breakpoint; Shoptet still controls columns. */
+  .type-category #products.products-block{
+    --alko-card-gutter:1px;
+    margin-inline:calc(-1 * var(--alko-card-gutter));
+    width:calc(100% + 2 * var(--alko-card-gutter));
+    max-width:none;
+  }
+  .type-category #products.products-block > .product{
+    padding-inline:calc(var(--alko-card-gutter) - 1px);
+  }
+}
+@media(min-width:1440px){
+  .type-category #products.products-block{--alko-card-gutter:11px}
 }
 
 /* Pagination, focus and small screens. */
