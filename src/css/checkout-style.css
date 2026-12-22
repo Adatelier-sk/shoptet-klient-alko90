@@ -226,9 +226,13 @@
 .ordering-process .shipping-billing-table .radio-wrapper > label {
   border-radius: 11px;
 }
+.ordering-process #order-shipping-methods {
+  --checkout-selected-border: #713730;
+  --checkout-selected-background: #ffcac424;
+}
 .ordering-process .shipping-billing-table > .radio-wrapper:has(input:checked) {
-  border-color: var(--checkout-green);
-  background: #edf5f0;
+  border-color: var(--checkout-selected-border, var(--checkout-green));
+  background: var(--checkout-selected-background, #edf5f0);
 }
 .ordering-process .shipping-billing-table .shipping-billing-name {
   color: var(--checkout-ink);
