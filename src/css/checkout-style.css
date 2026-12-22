@@ -248,42 +248,76 @@
 .ordering-process .shipping-billing-table .radio-wrapper input[type="radio"]:checked + label .billing-name {
   color: var(--checkout-green);
 }
-.ordering-process .shipping-billing-table .payment-shipping-price.for-free,
-.ordering-process .radio-wrapper .rw-price-fallback {
+.ordering-process .shipping-billing-table .payment-shipping-price.for-free {
   font-size: 14px;
   color: var(--checkout-green);
 }
 
-/* Existing custom pickup accordion; keep its price handling and interaction. */
-.ordering-process .radio-wrapper > summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 15px 14px;
-  list-style: none;
-  cursor: pointer;
-  border-radius: 11px;
+/* Personal collection group: native shipping radios remain direct children. */
+.ordering-process #order-shipping-methods > .alko-pickup-toggle {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  margin:8px 0;
+  padding:15px 14px;
+  border:1px solid var(--checkout-line);
+  border-radius:12px;
+  background:#fff;
+  color:var(--checkout-ink);
+  text-align:left;
+  cursor:pointer;
 }
-.ordering-process .radio-wrapper > summary::-webkit-details-marker {display: none;}
-.ordering-process .radio-wrapper .rw-arrow-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
+.ordering-process #order-shipping-methods.alko-pickup-selected > .alko-pickup-toggle {
+  border-color:var(--checkout-selected-border);
+  background:var(--checkout-selected-background);
 }
-.ordering-process .radio-wrapper .rw-arrow {
-  width: 9px;
-  height: 9px;
-  border-right: 2px solid var(--checkout-muted);
-  border-bottom: 2px solid var(--checkout-muted);
-  transform: translateY(-3px) rotate(45deg);
-  transition: transform .2s;
+.ordering-process .alko-pickup-arrow {
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:translateY(-2px) rotate(45deg);
+  margin:0 5px;
 }
-.ordering-process .radio-wrapper[open] .rw-arrow {transform: translateY(3px) rotate(-135deg);}
-.ordering-process .radio-wrapper .rw-price {margin-left: auto;}
-.ordering-process details.radio-wrapper > :not(summary) [data-testid="billingMethodPrice"] {visibility: hidden;}
+.ordering-process .alko-pickup-toggle[aria-expanded="true"] .alko-pickup-arrow {
+  transform:translateY(2px) rotate(-135deg);
+}
+.ordering-process .alko-pickup-heading {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.ordering-process .alko-pickup-heading strong {font-weight:750;}
+.ordering-process .alko-pickup-count {font-size:12px;color:var(--checkout-muted);}
+.ordering-process .alko-pickup-awaiting .alko-pickup-count::after {content:" · Vyberte predajňu";}
+.ordering-process .alko-pickup-price {margin-left:auto;font-size:14px;font-weight:700;color:var(--checkout-green);}
+.ordering-process #order-shipping-methods:not(.alko-pickup-open) > .alko-pickup-option {display:none;}
+.ordering-process #order-shipping-methods > .alko-pickup-option {
+  margin-inline:24px 0;
+  width:calc(100% - 24px);
+  box-sizing:border-box;
+  border-radius:10px;
+}
+.ordering-process #order-shipping-methods.alko-pickup-uniform-price > .alko-pickup-option [data-testid="billingMethodPrice"] {display:none;}
+.ordering-process .alko-pickup-hours {
+  flex:0 1 44%;
+  margin-left:auto;
+  color:var(--checkout-muted);
+  font-size:11px;
+  font-weight:500;
+  line-height:1.45;
+  text-align:right;
+  white-space:pre-line;
+}
+.ordering-process .alko-pickup-hours-source {display:none;}
+@media (max-width:767px) {
+  .ordering-process #order-shipping-methods > .alko-pickup-option {margin-inline:12px 0;width:calc(100% - 12px);}
+  .ordering-process #order-shipping-methods > .alko-pickup-option > label {flex-wrap:wrap;}
+  .ordering-process .alko-pickup-hours {flex-basis:100%;margin-left:0;text-align:left;}
+}
 
 /* Registered customer sign-in notice, exclusively on the third checkout step. */
 body.in-krok-2 #checkoutContent .helper:not(.order-summary-item) {
@@ -381,6 +415,5 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
   .ordering-process .cart-inner .next-step {gap: 8px;}
   .ordering-process .cart-inner .next-step .btn {min-height: 44px;}
   .ordering-process .shipping-billing-table > .radio-wrapper {margin: 6px 0;}
-  .ordering-process .radio-wrapper > summary {gap: 9px;padding-inline: 10px;}
   .ordering-process.in-kosik .cart-table {border: 0;}
 }
