@@ -755,7 +755,11 @@ input.query-input.form-control.search-input.js-search-input {padding-left: 25px;
 .tips-tabs{gap:8px;margin-bottom:30px}
 .tips-tab{padding:10px 18px}
 .tips-section .products-block > *{flex-basis:50% !important;width:50% !important;padding:0 5px !important}
-.tips-section .products-block{margin:0 -5px !important}
+/* The custom transform owns horizontal movement; vertical page scroll stays native. */
+.tips-section .tips-panels{touch-action:pan-y pinch-zoom}
+.tips-section .tips-panel,
+.tips-section .product-slider{overflow:clip !important}
+.tips-section .products-block{margin:0 -5px !important;overflow:visible !important;scroll-snap-type:none !important;touch-action:pan-y pinch-zoom}
 .tips-section .products-block .p{padding:12px !important}
 }
 .tips-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}

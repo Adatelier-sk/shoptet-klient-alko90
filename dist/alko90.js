@@ -173,6 +173,7 @@ try {
     const next = nav.querySelector('.tips-nav__next');
     let current = 0;
 
+    const mobile = window.matchMedia('(max-width: 767px)');
     const perView = () => (innerWidth >= 1200 ? 5 : innerWidth >= 768 ? 3 : 2);
     const trackOf = g => g.wrapper.querySelector('.products-block');
 
@@ -183,7 +184,23 @@ try {
       const pv = perView();
       const max = Math.max(0, track.children.length - pv);
       g.index = Math.min(Math.max(g.index, 0), max);
-      track.style.setProperty('transform', `translateX(-${g.index * 100 / pv}%)`, 'important');
+      if (mobile.matches) {
+        // Use the real distance between the first and selected card. The
+        // negative gutters and fractional card widths must not accumulate.
+        const first = track.children[0];
+        const target = track.children[g.index];
+        const offset = first && target
+          ? target.getBoundingClientRect().left - first.getBoundingClientRect().left
+          : 0;
+        // Reset any residual native scrolling on older browsers without clip.
+        g.wrapper.scrollLeft = 0;
+        const slider = track.closest('.product-slider');
+        if (slider) slider.scrollLeft = 0;
+        track.scrollLeft = 0;
+        track.style.setProperty('transform', `translateX(${-offset}px)`, 'important');
+      } else {
+        track.style.setProperty('transform', `translateX(-${g.index * 100 / pv}%)`, 'important');
+      }
       prev.disabled = g.index === 0;
       next.disabled = g.index >= max;
     };
@@ -211,18 +228,66 @@ try {
       g.index = 0;
     });
 
-    prev.addEventListener('click', () => { groups[current].index--; update(); });
-    next.addEventListener('click', () => { groups[current].index++; update(); });
+    const move = direction => {
+      groups[current].index += direction;
+      update();
+    };
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
     window.addEventListener('resize', update);
 
-    let startX = null;
-    panels.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    // Keep a single source of truth (index) for arrows and swipes. Do not
+    // allow Shoptet's native slider to scroll the same track a second time.
+    let gesture = null;
+    const touchOptions = { capture: true, passive: false };
+    const identify = (touches, id) => [...touches].find(t => t.identifier === id);
+    panels.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) {
+        gesture = null;
+        return;
+      }
+      const touch = e.touches[0];
+      gesture = {
+        id: touch.identifier, x: touch.clientX, y: touch.clientY,
+        group: current, axis: null, mobile: mobile.matches
+      };
+      if (gesture.mobile) e.stopPropagation();
+    }, touchOptions);
+    panels.addEventListener('touchmove', e => {
+      if (!gesture) return;
+      if (gesture.mobile) e.stopPropagation();
+      if (e.touches.length !== 1) {
+        gesture = null;
+        return;
+      }
+      const touch = identify(e.touches, gesture.id);
+      if (!touch) return;
+      const dx = touch.clientX - gesture.x;
+      const dy = touch.clientY - gesture.y;
+      if (!gesture.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 8) {
+        gesture.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+      }
+      if (gesture.mobile && gesture.axis === 'x' && e.cancelable) e.preventDefault();
+    }, touchOptions);
     panels.addEventListener('touchend', e => {
-      if (startX === null) return;
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 40) { groups[current].index += dx < 0 ? 1 : -1; update(); }
-      startX = null;
-    });
+      if (!gesture) return;
+      const start = gesture;
+      const touch = identify(e.changedTouches, start.id);
+      if (!touch) return;
+      gesture = null;
+      if (start.mobile) e.stopPropagation();
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      const horizontal = start.axis !== 'y' && Math.abs(dx) > Math.abs(dy) * 1.15;
+      if (horizontal && Math.abs(dx) >= 35 && start.group === current) {
+        if (start.mobile && e.cancelable) e.preventDefault();
+        move(dx < 0 ? 1 : -1);
+      }
+    }, touchOptions);
+    panels.addEventListener('touchcancel', e => {
+      if (gesture?.mobile) e.stopPropagation();
+      gesture = null;
+    }, touchOptions);
 
     activate(0);
   };
