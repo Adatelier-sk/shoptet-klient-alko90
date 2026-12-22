@@ -1466,7 +1466,7 @@ try {
 (() => {
   const mobile = window.matchMedia('(max-width: 767px)');
   const opened = 'navigation-window-visible';
-  let nav, panel, scroll, trail, toggle, active = false;
+  let nav, shell, panel, scroll, trail, toggle, closeTimer, active = false;
   const primary = new Set(['/rum/', '/cognac-brandy/', '/sampanske/', '/whisky/', '/gin/', '/vodka/', '/darcekove-balenia/']);
   const excluded = /rezervovan|sledovanie produkt|obľúben|obluben/i;
   const useful = /kontakt|predajne|veľkoobchod|velkoobchod|blog|obchodné podmienky|degust|eventov/i;
@@ -1554,12 +1554,12 @@ try {
     if (focus) (scroll.querySelector('.alko-mm-back, .alko-mm-row') || panel.querySelector('.alko-mm-close'))?.focus({ preventScroll: true });
   }
   function topOffset() {
-    if (!active) return;
+    if (!shell) return;
     const header = toggle?.closest('#header');
     const bottom = header?.getBoundingClientRect().bottom || 0;
     // Keep the existing header accessible when it is on screen.
     const top = Math.max(0, Math.min(Math.round(bottom), Math.max(0, window.innerHeight - 240)));
-    nav.style.setProperty('--alko-mm-top', top + 'px');
+    shell.style.setProperty('--alko-mm-top', top + 'px');
   }
   function build() {
     nav = document.querySelector('#navigation');
@@ -1596,28 +1596,54 @@ try {
     backdrop.setAttribute('aria-label', 'Zavrieť menu');
     backdrop.tabIndex = -1;
     backdrop.addEventListener('click', close);
-    nav.append(backdrop, panel);
+    shell = make('div', 'alko-mm-shell');
+    // Native document-level outside-click listeners must not interpret a
+    // submenu click in the independent portal as a click outside navigation.
+    shell.addEventListener('click', event => event.stopPropagation());
+    shell.append(backdrop, panel);
+    document.body.append(shell);
     nav.classList.add('alko-mm-ready');
     return true;
+  }
+  function cleanup() {
+    clearTimeout(closeTimer);
+    closeTimer = undefined;
+    shell?.remove();
+    nav?.classList.remove('alko-mm-ready');
+    shell = panel = null;
   }
   function synchronize() {
     const shouldOpen = mobile.matches && document.body.classList.contains(opened);
     if (shouldOpen && !active) {
-      if (!build()) return;
+      // If the user reopens during the closing animation, reverse it in place.
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+      if (!shell && !build()) return;
       active = true;
       topOffset();
+      // Establish the starting transform before applying the open state.
+      shell.getBoundingClientRect();
+      shell.classList.add('is-open');
+      shell.removeAttribute('aria-hidden');
+      shell.inert = false;
       toggle.setAttribute('aria-expanded', 'true');
       panel.querySelector('.alko-mm-close').focus({ preventScroll: true });
     } else if (!shouldOpen && active) {
       const restore = panel.contains(document.activeElement);
       active = false;
-      panel.remove();
-      nav.querySelector('.alko-mm-backdrop')?.remove();
-      nav.classList.remove('alko-mm-ready');
-      nav.style.removeProperty('--alko-mm-top');
       toggle.setAttribute('aria-expanded', 'false');
       if (restore && mobile.matches) toggle.focus({ preventScroll: true });
-      panel = null;
+      shell.classList.remove('is-open');
+      shell.inert = true;
+      shell.setAttribute('aria-hidden', 'true');
+      if (!mobile.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cleanup();
+      } else {
+        // Keep the portal alive while it slides left and fades out.
+        closeTimer = setTimeout(cleanup, 260);
+      }
+    } else if (!mobile.matches && shell) {
+      cleanup();
     }
   }
   new MutationObserver(synchronize).observe(document.body, { attributes: true, attributeFilter: ['class'] });

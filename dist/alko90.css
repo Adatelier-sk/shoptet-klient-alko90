@@ -1181,8 +1181,7 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
 
 /* mobile-menu-style.css */
 /* Alko90 — mobile navigation only; desktop mega-menu is untouched. */
-.alko-mm-panel,
-.alko-mm-backdrop {
+.alko-mm-shell {
   display: none;
 }
 
@@ -1199,41 +1198,53 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     color: #2D241B !important;
   }
 
-  body.navigation-window-visible #navigation.alko-mm-ready {
-    position: fixed !important;
-    inset: var(--alko-mm-top, 0px) 0 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    overflow: hidden !important;
-    box-shadow: none !important;
-    display: block !important;
+  /* Keep the native window state, but never render its right-hand animation. */
+  #navigation.alko-mm-ready {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: none !important;
+    animation: none !important;
   }
 
-  #navigation.alko-mm-ready > .navigation-in,
-  #navigation.alko-mm-ready > .navigation-close {
-    display: none !important;
+  /* Independent viewport layer, outside the header's stacking context. */
+  .alko-mm-shell {
+    position: fixed;
+    inset: var(--alko-mm-top, 0px) 0 0;
+    z-index: 1001;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    isolation: isolate;
+    --alko-mm-duration: 240ms;
   }
 
-  #navigation.alko-mm-ready .alko-mm-backdrop {
+  .alko-mm-shell.is-open {
+    pointer-events: auto;
+  }
+
+  .alko-mm-shell .alko-mm-backdrop {
     display: block;
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    background: rgba(45, 36, 27, .38);
+    background: rgba(0, 0, 0, .48);
     border: 0;
     border-radius: 0;
     padding: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity var(--alko-mm-duration) ease;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
   }
 
-  #navigation.alko-mm-ready .alko-mm-panel {
+  .alko-mm-shell.is-open .alko-mm-backdrop {
+    opacity: 1;
+  }
+
+  .alko-mm-shell .alko-mm-panel {
     display: flex;
     flex-direction: column;
     position: relative;
@@ -1248,15 +1259,15 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     font-family: Montserrat, sans-serif;
     font-size: 14px;
     line-height: 1.4;
-    animation: alko-mm-enter .2s ease-out both;
+    transform: translateX(calc(-100% - 32px));
+    transition: transform var(--alko-mm-duration) cubic-bezier(.25,.65,.25,1);
   }
 
-  @keyframes alko-mm-enter {
-    from { transform: translateX(-100%); }
-    to { transform: translateX(0); }
+  .alko-mm-shell.is-open .alko-mm-panel {
+    transform: translateX(0);
   }
 
-  #navigation .alko-mm-bar {
+  .alko-mm-shell .alko-mm-bar {
     flex: none;
     display: flex;
     align-items: center;
@@ -1266,12 +1277,12 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     color: #fff;
   }
 
-  #navigation .alko-mm-title {
+  .alko-mm-shell .alko-mm-title {
     font-size: 17px;
     font-weight: 800;
   }
 
-  #navigation .alko-mm-close {
+  .alko-mm-shell .alko-mm-close {
     position: relative;
     flex: 0 0 44px;
     width: 44px;
@@ -1282,8 +1293,8 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     color: #fff;
   }
 
-  #navigation .alko-mm-close::before,
-  #navigation .alko-mm-close::after {
+  .alko-mm-shell .alko-mm-close::before,
+  .alko-mm-shell .alko-mm-close::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -1294,11 +1305,11 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     transform: translate(-50%, -50%) rotate(45deg);
   }
 
-  #navigation .alko-mm-close::after {
+  .alko-mm-shell .alko-mm-close::after {
     transform: translate(-50%, -50%) rotate(-45deg);
   }
 
-  #navigation .alko-mm-scroll {
+  .alko-mm-shell .alko-mm-scroll {
     flex: 1 1 auto;
     min-height: 0;
     padding: 18px 14px calc(22px + env(safe-area-inset-bottom, 0px));
@@ -1307,11 +1318,11 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     -webkit-overflow-scrolling: touch;
   }
 
-  #navigation .alko-mm-group + .alko-mm-group {
+  .alko-mm-shell .alko-mm-group + .alko-mm-group {
     margin-top: 24px;
   }
 
-  #navigation .alko-mm-heading {
+  .alko-mm-shell .alko-mm-heading {
     color: #2D241B;
     font-size: 15px;
     line-height: 1.35;
@@ -1320,14 +1331,14 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     margin: 0 6px 10px;
   }
 
-  #navigation .alko-mm-list {
+  .alko-mm-shell .alko-mm-list {
     overflow: hidden;
     background: #fff;
     border-radius: 12px;
   }
 
-  #navigation .alko-mm-row,
-  #navigation .alko-mm-back {
+  .alko-mm-shell .alko-mm-row,
+  .alko-mm-shell .alko-mm-back {
     box-sizing: border-box;
     display: flex;
     justify-content: space-between;
@@ -1347,12 +1358,12 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     cursor: pointer;
   }
 
-  #navigation .alko-mm-row + .alko-mm-row {
+  .alko-mm-shell .alko-mm-row + .alko-mm-row {
     border-top: 1px solid #eee9e2;
   }
 
-  #navigation .alko-mm-next::after,
-  #navigation .alko-mm-back::before {
+  .alko-mm-shell .alko-mm-next::after,
+  .alko-mm-shell .alko-mm-back::before {
     content: "";
     width: 8px;
     height: 8px;
@@ -1363,7 +1374,7 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     color: #713730;
   }
 
-  #navigation .alko-mm-back {
+  .alko-mm-shell .alko-mm-back {
     justify-content: flex-start;
     margin-bottom: 20px;
     padding-left: 12px;
@@ -1371,25 +1382,25 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
     background: #eee8df;
   }
 
-  #navigation .alko-mm-back::before {
+  .alko-mm-shell .alko-mm-back::before {
     transform: rotate(-135deg);
   }
 
-  #navigation .alko-mm-row:focus-visible,
-  #navigation .alko-mm-back:focus-visible,
-  #navigation .alko-mm-close:focus-visible,
-  #navigation .alko-mm-all:focus-visible {
+  .alko-mm-shell .alko-mm-row:focus-visible,
+  .alko-mm-shell .alko-mm-back:focus-visible,
+  .alko-mm-shell .alko-mm-close:focus-visible,
+  .alko-mm-shell .alko-mm-all:focus-visible {
     outline: 2px solid #713730;
     outline-offset: -3px;
   }
 
-  #navigation .alko-mm-row:active,
-  #navigation .alko-mm-back:active {
+  .alko-mm-shell .alko-mm-row:active,
+  .alko-mm-shell .alko-mm-back:active {
     background: #ffcac424;
     color: #713730;
   }
 
-  #navigation .alko-mm-all {
+  .alko-mm-shell .alko-mm-all {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1406,6 +1417,7 @@ body:is(.in-dekujeme,.in-dakujeme,.in-thank-you) #content .btn {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #navigation.alko-mm-ready .alko-mm-panel { animation: none; }
+    .alko-mm-shell .alko-mm-panel,
+    .alko-mm-shell .alko-mm-backdrop { transition: none; }
   }
 }
